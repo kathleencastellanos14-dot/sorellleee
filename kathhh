@@ -1,0 +1,264 @@
+sorelle/
+├─ public/
+│   ├─ logo.png
+│   └─ productos/
+│       ├─ camisa_negra.jpg
+│       ├─ blusa_dorada.jpg
+│       ├─ cartera_negra.jpg
+│       └─ zapatos_negros.jpg
+├─ src/
+│   ├─ components/
+│   │   ├─ Navbar.jsx
+│   │   ├─ ProductoCard.jsx
+│   │   └─ Carrito.jsx
+│   ├─ pages/
+│   │   ├─ Inicio.jsx
+│   │   ├─ Catalogo.jsx
+│   │   └─ Contacto.jsx
+│   ├─ App.jsx
+│   └─ index.css
+├─ package.json
+└─ tailwind.config.jsvsorelle/
+├─ public/
+│   ├─ logo.png
+│   └─ productos/
+│       ├─ camisa_negra.jpg
+│       ├─ blusa_dorada.jpg
+│       ├─ cartera_negra.jpg
+│       └─ zapatos_negros.jpg
+├─ src/
+│   ├─ components/
+│   │   ├─ Navbar.jsx
+│   │   ├─ ProductoCard.jsx
+│   │   └─ Carrito.jsx
+│   ├─ pages/
+│   │   ├─ Inicio.jsx
+│   │   ├─ Catalogo.jsx
+│   │   └─ Contacto.jsx
+│   ├─ App.jsx
+│   └─ index.css
+├─ package.json
+└─ tailwind.config.jssorelle/
+├─ public/
+│   ├─ logo.png
+│   └─ productos/
+│       ├─ camisa_negra.jpg
+│       ├─ blusa_dorada.jpg
+│       ├─ cartera_negra.jpg
+│       └─ zapatos_negros.jpg
+├─ src/
+│   ├─ components/
+│   │   ├─ Navbar.jsx
+│   │   ├─ ProductoCard.jsx
+│   │   └─ Carrito.jsx
+│   ├─ pages/
+│   │   ├─ Inicio.jsx
+│   │   ├─ Catalogo.jsx
+│   │   └─ Contacto.jsx
+│   ├─ App.jsx
+│   └─ index.css
+├─ package.json
+└─ tailwind.config.jsimport React, { useState } from "react";
+import Inicio from "./pages/Inicio";
+import Catalogo from "./pages/Catalogo";
+import Contacto from "./pages/Contacto";
+import Carrito from "./components/Carrito";
+
+function App() {
+  const [carrito, setCarrito] = useState([]);
+  const [pagina, setPagina] = useState("inicio");
+
+  const agregarAlCarrito = (producto) => {
+    setCarrito([...carrito, producto]);
+  };
+
+  return (
+    <div className="bg-black text-white min-h-screen">
+      {pagina === "inicio" && <Inicio setPagina={setPagina} />}
+      {pagina === "catalogo" && (
+        <Catalogo setPagina={setPagina} agregarAlCarrito={agregarAlCarrito} />
+      )}
+      {pagina === "contacto" && <Contacto setPagina={setPagina} />}
+      <Carrito carrito={carrito} />
+    </div>
+  );
+}
+import React from "react";
+
+const Navbar = ({ setPagina }) => {
+  return (
+    <div className="flex justify-between p-4 border-b border-gray-700">
+      <h1 className="text-yellow-500 text-2xl font-bold">Sorelle</h1>
+      <div className="space-x-4">
+        <button onClick={() => setPagina("inicio")} className="hover:text-yellow-500">
+          Inicio
+        </button>
+        <button onClick={() => setPagina("catalogo")} className="hover:text-yellow-500">
+          Catálogo
+        </button>
+        <button onClick={() => setPagina("contacto")} className="hover:text-yellow-500">
+          Contacto
+        </button>
+      </div>
+    </div>
+  );
+};
+[4:32 p.m., 31/1/2026] K: import React from "react";
+
+const Navbar = ({ setPagina }) => {
+  return (
+    <div className="flex justify-between p-4 border-b border-gray-700">
+      <h1 className="text-yellow-500 text-2xl font-bold">Sorelle</h1>
+      <div className="space-x-4">
+        <button onClick={() => setPagina("inicio")} className="hover:text-yellow-500">
+          Inicio
+        </button>
+        <button onClick={() => setPagina("catalogo")} className="hover:text-yellow-500">
+          Catálogo
+        </button>
+        <button onClick={() => setPagina("contacto")} className="hover:text-yellow-500">
+          Contacto
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
+[4:33 p.m., 31/1/2026] K: import React from "react";
+
+const ProductoCard = ({ producto, agregarAlCarrito }) => {
+  return (
+    <div className="bg-gray-800 p-4 rounded-lg shadow-lg text-center">
+      <img src={producto.imagen} alt={producto.nombre} className="mx-auto mb-2 h-40" />
+      <h2 className="text-xl font-bold">{producto.nombre}</h2>
+      <p className="text-yellow-500 font-semibold">${producto.precio}</p>
+      <button
+        onClick={() => agregarAlCarrito(producto)}
+        className="mt-2 bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-400"
+      >
+        Agregar al carrito
+      </button>
+    </div>
+  );
+};
+
+export default ProductoCard;import React from "react";
+
+const Carrito = ({ carrito }) => {
+  const total = carrito.reduce((acc, prod) => acc + prod.precio, 0);
+
+  return (
+    <div className="fixed bottom-0 right-0 m-4 bg-gray-900 p-4 rounded-lg shadow-lg w-80">
+      <h2 className="text-yellow-500 text-xl font-bold mb-2">Carrito</h2>
+      {carrito.length === 0 ? (
+        <p>No hay productos</p>
+      ) : (
+        <div>
+          {carrito.map((prod, index) => (
+            <div key={index} className="flex justify-between">
+              <p>{prod.nombre}</p>
+              <p>${prod.precio}</p>
+            </div>
+          ))}
+          <hr className="my-2 border-gray-700" />
+          <p className="font-bold">Total: ${total}</p>
+          <button className="mt-2 w-full bg-yellow-500 text-black py-2 rounded hover:bg-yellow-400">
+            Pagar
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Carritoimport React from "react";
+
+const Inicio = ({ setPagina }) => {
+  return (
+    <div className="flex flex-col items-center justify-center h-screen">
+      <h1 className="text-5xl font-bold text-yellow-500 mb-8">Sorelle</h1>
+      <button
+        onClick={() => setPagina("catalogo")}
+        className="bg-yellow-500 text-black px-8 py-3 rounded-lg mb-4 hover:bg-yellow-400"
+      >
+        Catálogo
+      </button>
+      <button
+        onClick={() => setPagina("contacto")}
+        className="bg-transparent border-2 border-yellow-500 text-yellow-500 px-8 py-3 rounded-lg hover:bg-yellow-500 hover:text-black"
+      >
+        Contacto
+      </button>
+    </div>
+  );
+};
+
+export default Inicio;import React from "react";
+import ProductoCard from "../components/ProductoCard";
+
+const productos = [
+  {
+    nombre: "Camisa negra elegante",
+    precio: 25,
+    imagen: "/productos/camisa_negra.jpg",
+  },
+  {
+    nombre: "Blusa dorada brillante",
+    precio: 28,
+    imagen: "/productos/blusa_dorada.jpg",
+  },
+  {
+    nombre: "Cartera negra elegante",
+    precio: 35,
+    imagen: "/productos/cartera_negra.jpg",
+  },
+  {
+    nombre: "Zapatos mujer negros",
+    precio: 40,
+    imagen: "/productos/zapatos_negros.jpg",
+  },
+];
+
+const Catalogo = ({ agregarAlCarrito }) => {
+  return (
+    <div className="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {productos.map((producto, index) => (
+        <ProductoCard
+          key={index}
+          producto={producto}
+          agregarAlCarrito={agregarAlCarrito}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default Catalogo;import React from "react";
+
+const Contacto = ({ setPagina }) => {
+  return (
+    <div className="flex flex-col items-center justify-center h-screen space-y-4">
+      <h1 className="text-4xl font-bold text-yellow-500 mb-4">Contacto</h1>
+      <a href="tel:+1234567890" className="hover:text-yellow-400">
+        📞 Llamar
+      </a>
+      <a href="https://wa.me/1234567890" target="_blank" rel="noreferrer" className="hover:text-yellow-400">
+        💬 WhatsApp
+      </a>
+      <a href="mailto:contacto@sorelle.com" className="hover:text-yellow-400">
+        📧 Correo
+      </a>
+      <button
+        onClick={() => setPagina("inicio")}
+        className="mt-4 bg-yellow-500 text-black px-6 py-2 rounded hover:bg-yellow-400"
+      >
+        Volver
+      </button>
+    </div>
+  );
+};
+
+export default Contacto;
+export default Navbar;
+export default App
